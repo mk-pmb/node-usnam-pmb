@@ -1,0 +1,42 @@
+%YAML 1.1
+# ^-- ATTN: [2019-12-31] If you use a later version, Github will fail
+#     with a bogus error message "You have an error in your yaml syntax".
+# -*- coding: UTF-8, tab-width: 2 -*-
+---
+
+name: '☂️ CI tests'
+
+on:
+  push:
+    branches:
+      - '*'
+  workflow_dispatch:
+
+jobs:
+  job_npm_test:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        node-version:
+          - 24
+
+    steps:
+      - uses: actions/checkout@v6
+      - uses: mk-pmb/github-ci-util-2405-pmb/act/install@v1
+        with:
+          nodejs_version: ${{ matrix.node-version }}
+
+      - run: ghciu npm install .
+
+      # 2026-12-10: We also cannot usefully lint by default because my
+      #   eslint config depends on usnam. I'll have to make do with
+      #   opportunistic manual linting on my dev machine.
+
+      - run: ghciu npm test
+
+      - run: ghciu npm install --package-lock=true .
+      - run: ghciu npm audit --dry-run --audit-level=low
+        # No --force: Audit without --force is stricter.
+
+...

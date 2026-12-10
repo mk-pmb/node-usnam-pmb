@@ -1,9 +1,13 @@
 {  "name": "usnam-pmb",
   "version": "0.2.5",
-  "description": "Concise stack traces for node: pretty-error + compact theme (still with paths) + auto-start.",
+  "description": "Concise stack traces for node.",
   "keywords": [
-    "pretty-error", "theme", "compact", "concise",
-    "stack trace", "stack traces", "exception", "error"
+    "compact",
+    "concise",
+    "error",
+    "exception",
+    "stack trace",
+    "stack traces"
   ],
 
   "author": "M.K. (https://github.com/mk-pmb)",
@@ -16,22 +20,19 @@
     "url": "https://github.com/mk-pmb/node-usnam-pmb/issues"
   },
 
-  "config": { "for_details": "see npm-config2env-datatypes-demo" },
-
   "private": false, "license": "ISC",
 
-  "main": "pec.js",
-  "scripts": { "test": "nodejs test/all.js" },
-  "directories": {
-    "doc": "doc",
-    "test": "test"
-  },
+  "scripts": { "test": "bash test/all.sh" },
+  "directories": { "test": "test" },
+  "eslintConfig": { "extends": "nodejs-pmb" },
 
   "dependencies": {
-    "clarify": "^2.1.0",
-    "pretty-error": "^2.1.1"
+    "clarify": "^2.1.0"
+  },
+  "devDependencies": {
   },
 
 
-  "npm vs. BOM = Unexpected token": "-*- coding: UTF-8 -*-"
+
+  "engines": { "npm": ">=7.0.0", "node": ">=24.0.0" }
 }
