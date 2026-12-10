@@ -23,15 +23,17 @@ jobs:
 
     steps:
       - uses: actions/checkout@v6
-      - uses: mk-pmb/github-ci-util-2405-pmb/act/install@v1
+      - uses: mk-pmb/github-ci-util-2405-pmb/act/install@experimental
         with:
           nodejs_version: ${{ matrix.node-version }}
 
       - run: ghciu npm install .
+      - run: ghciu npm link
+      - run: ghciu eslint --version
 
-      # 2026-12-10: We also cannot usefully lint by default because my
-      #   eslint config depends on usnam. I'll have to make do with
-      #   opportunistic manual linting on my dev machine.
+      - run: 'ghciu elp || true'
+      # 2026-12-10: We cannot lint strictly by default because
+      #   my eslint config depends on usnam.
 
       - run: ghciu npm test
 
